@@ -29,7 +29,7 @@ M365 Copilot Studio (cloud)
 yoursite.example.com                  <- reverse proxy (nginx/SWAG), TLS termination
         |  HTTP (LAN only)
         v
-<this-machine-ip>:5000                <- ArcGisMcpServer.exe --http, bound 0.0.0.0:5000
+<this-machine-ip>:5000                <- ArcGisMcpServer.exe --http, set ASPNETCORE_URLS=http://0.0.0.0:5000 so the proxy can reach it (default is loopback 127.0.0.1:5000)
         ^
         |  Windows Firewall inbound rule scoped to the proxy host's IP only
         |

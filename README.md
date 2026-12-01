@@ -368,7 +368,7 @@ Tunable from the `env` block of `.mcp.json` or the parent shell:
 |---|---|---|
 | `MCP_TRANSPORT` | _(unset)_ | Set to `http` (or pass `--http` flag) to bind Streamable HTTP at `/mcp`. Default is stdio. |
 | `MCP_AUTH_TOKEN` | _(required in HTTP mode)_ | Bearer token expected in the `X-Api-Key` header. Server refuses to start in HTTP mode without it. Use a 256-bit random string. |
-| `ASPNETCORE_URLS` | `http://0.0.0.0:5000` | HTTP listen URL(s). Override to bind loopback-only (`http://127.0.0.1:5000`) when running behind a same-host proxy. |
+| `ASPNETCORE_URLS` | `http://127.0.0.1:5000` | HTTP listen URL(s). Loopback-only by default. Set to `http://0.0.0.0:5000` (or a specific LAN address) to accept connections from a reverse proxy on another host, and scope the Windows Firewall rule to that proxy. |
 | `ARCGIS_MCP_PIPE_NAME` | _(unset)_ | Hard-code the pipe name, bypassing discovery. Use only for containers / non-standard deployments. |
 | `ARCGIS_PROJECT` | _(unset)_ | Strict pin: route only to the Pro instance with this project open (bare name, `name.aprx`, or full path; case-insensitive). No match → requests fail with a structured error instead of falling back. Lets each agent session own one Pro instance; `select_bridge` cannot override it. |
 | `ARCGIS_MCP_MAX_RETRIES` | `3` | Retries after the first attempt (for transient errors only — timeouts no longer retry, see below) |
@@ -442,7 +442,7 @@ $env:MCP_AUTH_TOKEN = $token
 McpServer\ArcGisMcpServer\publish\ArcGisMcpServer.exe --http
 ```
 
-The server will refuse to start if `MCP_AUTH_TOKEN` is unset. Default bind is `http://0.0.0.0:5000`; override with `ASPNETCORE_URLS=http://127.0.0.1:5000` to bind loopback-only when the proxy is on the same host.
+The server will refuse to start if `MCP_AUTH_TOKEN` is unset. Default bind is `http://127.0.0.1:5000` (loopback-only); if the proxy is on another host, opt in with `ASPNETCORE_URLS=http://0.0.0.0:5000` and restrict the firewall rule to the proxy host.
 
 ### Windows Firewall
 

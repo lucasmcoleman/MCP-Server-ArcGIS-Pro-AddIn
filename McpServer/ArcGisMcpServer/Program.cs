@@ -59,12 +59,12 @@ if (httpMode)
 
     var app = builder.Build();
 
-    // Default to 0.0.0.0:5000 so the reverse proxy on the LAN can reach us.
-    // Override with ASPNETCORE_URLS if needed (e.g., 127.0.0.1:5000 to bind
+    // Default to loopback-only (127.0.0.1:5000). To let a reverse proxy on another
+    // host reach us, opt in explicitly with ASPNETCORE_URLS (e.g. http://0.0.0.0:5000).
     // loopback-only when running behind a same-host proxy).
     if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS")))
     {
-        app.Urls.Add("http://0.0.0.0:5000");
+        app.Urls.Add("http://127.0.0.1:5000");
     }
 
     // Fail-fast if the auth token isn't set. An unauthenticated MCP endpoint
